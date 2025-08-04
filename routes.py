@@ -26,9 +26,10 @@ def new_trade():
         # Create new trade signal
         signal = TradeSignal(
             pair=form.pair.data,
-            entry_price=float(form.entry_price.data),
-            stop_loss=float(form.stop_loss.data),
-            take_profit=float(form.take_profit.data)
+            stop_loss=float(form.stop_loss.data) if form.stop_loss.data else 0.0,
+            take_profit_1=float(form.take_profit_1.data) if form.take_profit_1.data else 0.0,
+            take_profit_2=float(form.take_profit_2.data) if form.take_profit_2.data else 0.0,
+            take_profit_3=float(form.take_profit_3.data) if form.take_profit_3.data else 0.0
         )
         
         # Add to in-memory storage

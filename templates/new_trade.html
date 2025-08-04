@@ -11,7 +11,7 @@
                 <h1 class="display-5">
                     <i class="fas fa-plus-circle text-primary me-3"></i>New Trade Signal
                 </h1>
-                <p class="lead text-muted">Create a new trading signal with entry, stop loss, and take profit levels</p>
+                <p class="lead text-muted">Create a new trading signal with stop loss and multiple take profit levels</p>
             </div>
 
             <!-- Trade Signal Form -->
@@ -46,27 +46,6 @@
                             </div>
                         </div>
 
-                        <!-- Entry Price -->
-                        <div class="mb-4">
-                            {{ form.entry_price.label(class="form-label fw-bold") }}
-                            <div class="input-group">
-                                <span class="input-group-text">
-                                    <i class="fas fa-bullseye"></i>
-                                </span>
-                                {{ form.entry_price(class="form-control" + (" is-invalid" if form.entry_price.errors else "")) }}
-                            </div>
-                            {% if form.entry_price.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {% for error in form.entry_price.errors %}
-                                        <div>{{ error }}</div>
-                                    {% endfor %}
-                                </div>
-                            {% endif %}
-                            <div class="form-text">
-                                The price level to enter the trade
-                            </div>
-                        </div>
-
                         <!-- Stop Loss -->
                         <div class="mb-4">
                             {{ form.stop_loss.label(class="form-label fw-bold") }}
@@ -88,24 +67,66 @@
                             </div>
                         </div>
 
-                        <!-- Take Profit -->
+                        <!-- Take Profit 1 -->
                         <div class="mb-4">
-                            {{ form.take_profit.label(class="form-label fw-bold") }}
+                            {{ form.take_profit_1.label(class="form-label fw-bold") }}
                             <div class="input-group">
                                 <span class="input-group-text text-success">
                                     <i class="fas fa-check-circle"></i>
                                 </span>
-                                {{ form.take_profit(class="form-control" + (" is-invalid" if form.take_profit.errors else "")) }}
+                                {{ form.take_profit_1(class="form-control" + (" is-invalid" if form.take_profit_1.errors else "")) }}
                             </div>
-                            {% if form.take_profit.errors %}
+                            {% if form.take_profit_1.errors %}
                                 <div class="invalid-feedback d-block">
-                                    {% for error in form.take_profit.errors %}
+                                    {% for error in form.take_profit_1.errors %}
                                         <div>{{ error }}</div>
                                     {% endfor %}
                                 </div>
                             {% endif %}
                             <div class="form-text">
-                                Target profit level - trade will close automatically at this price
+                                First target profit level
+                            </div>
+                        </div>
+
+                        <!-- Take Profit 2 -->
+                        <div class="mb-4">
+                            {{ form.take_profit_2.label(class="form-label fw-bold") }}
+                            <div class="input-group">
+                                <span class="input-group-text text-success">
+                                    <i class="fas fa-check-circle"></i>
+                                </span>
+                                {{ form.take_profit_2(class="form-control" + (" is-invalid" if form.take_profit_2.errors else "")) }}
+                            </div>
+                            {% if form.take_profit_2.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.take_profit_2.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Second target profit level
+                            </div>
+                        </div>
+
+                        <!-- Take Profit 3 -->
+                        <div class="mb-4">
+                            {{ form.take_profit_3.label(class="form-label fw-bold") }}
+                            <div class="input-group">
+                                <span class="input-group-text text-success">
+                                    <i class="fas fa-check-circle"></i>
+                                </span>
+                                {{ form.take_profit_3(class="form-control" + (" is-invalid" if form.take_profit_3.errors else "")) }}
+                            </div>
+                            {% if form.take_profit_3.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.take_profit_3.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Third target profit level
                             </div>
                         </div>
 

@@ -19,20 +19,6 @@ class TradeSignalForm(FlaskForm):
         }
     )
     
-    entry_price = DecimalField(
-        'Entry Price',
-        validators=[
-            DataRequired(message='Entry price is required'),
-            NumberRange(min=0.00001, message='Entry price must be greater than 0')
-        ],
-        places=5,
-        render_kw={
-            'placeholder': 'e.g., 1.12345',
-            'class': 'form-control',
-            'step': '0.00001'
-        }
-    )
-    
     stop_loss = DecimalField(
         'Stop Loss',
         validators=[
@@ -47,15 +33,43 @@ class TradeSignalForm(FlaskForm):
         }
     )
     
-    take_profit = DecimalField(
-        'Take Profit',
+    take_profit_1 = DecimalField(
+        'Take Profit 1',
         validators=[
-            DataRequired(message='Take profit is required'),
-            NumberRange(min=0.00001, message='Take profit must be greater than 0')
+            DataRequired(message='Take profit 1 is required'),
+            NumberRange(min=0.00001, message='Take profit 1 must be greater than 0')
         ],
         places=5,
         render_kw={
             'placeholder': 'e.g., 1.13000',
+            'class': 'form-control',
+            'step': '0.00001'
+        }
+    )
+    
+    take_profit_2 = DecimalField(
+        'Take Profit 2',
+        validators=[
+            DataRequired(message='Take profit 2 is required'),
+            NumberRange(min=0.00001, message='Take profit 2 must be greater than 0')
+        ],
+        places=5,
+        render_kw={
+            'placeholder': 'e.g., 1.13500',
+            'class': 'form-control',
+            'step': '0.00001'
+        }
+    )
+    
+    take_profit_3 = DecimalField(
+        'Take Profit 3',
+        validators=[
+            DataRequired(message='Take profit 3 is required'),
+            NumberRange(min=0.00001, message='Take profit 3 must be greater than 0')
+        ],
+        places=5,
+        render_kw={
+            'placeholder': 'e.g., 1.14000',
             'class': 'form-control',
             'step': '0.00001'
         }
@@ -68,12 +82,11 @@ class TradeSignalForm(FlaskForm):
     
     def validate(self, **kwargs):
         """Custom validation to ensure trading logic makes sense"""
-        rv = FlaskForm.validate(self, **kwargs)
+        rv = FlaskForm.validate(self)
         if not rv:
             return False
         
         # Additional validation logic can be added here
-        # For example, checking if stop loss and take profit make sense relative to entry
-        # This would depend on whether it's a buy or sell signal
+        # For example, checking if take profit levels are in proper order
         
         return True

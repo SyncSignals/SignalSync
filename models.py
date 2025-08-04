@@ -4,12 +4,13 @@ class TradeSignal:
     """
     In-memory model for trade signals
     """
-    def __init__(self, pair, entry_price, stop_loss, take_profit):
+    def __init__(self, pair, stop_loss, take_profit_1, take_profit_2, take_profit_3):
         self.id = self._generate_id()
         self.pair = pair.upper()
-        self.entry_price = entry_price
         self.stop_loss = stop_loss
-        self.take_profit = take_profit
+        self.take_profit_1 = take_profit_1
+        self.take_profit_2 = take_profit_2
+        self.take_profit_3 = take_profit_3
         self.created_at = datetime.now()
     
     def _generate_id(self):
@@ -22,9 +23,10 @@ class TradeSignal:
         return {
             'id': self.id,
             'pair': self.pair,
-            'entry_price': self.entry_price,
             'stop_loss': self.stop_loss,
-            'take_profit': self.take_profit,
+            'take_profit_1': self.take_profit_1,
+            'take_profit_2': self.take_profit_2,
+            'take_profit_3': self.take_profit_3,
             'created_at': self.created_at
         }
     
@@ -33,8 +35,9 @@ class TradeSignal:
         return {
             'title': '📊 New Trade Alert!',
             'pair': f'📈 Pair: {self.pair}',
-            'entry': f'🎯 Entry: {self.entry_price}',
             'stop_loss': f'🛑 Stop Loss: {self.stop_loss}',
-            'take_profit': f'✅ Take Profit: {self.take_profit}',
+            'take_profit_1': f'✅ Take Profit 1: {self.take_profit_1}',
+            'take_profit_2': f'✅ Take Profit 2: {self.take_profit_2}',
+            'take_profit_3': f'✅ Take Profit 3: {self.take_profit_3}',
             'timestamp': self.created_at.strftime('%Y-%m-%d %H:%M:%S')
         }
