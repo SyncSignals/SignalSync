@@ -46,6 +46,31 @@
                             </div>
                         </div>
 
+                        <!-- Trade Type (BUY/SELL) -->
+                        <div class="mb-4">
+                            {{ form.trade_type.label(class="form-label fw-bold") }}
+                            <div class="btn-group w-100 trade-type-buttons" role="group">
+                                <input type="radio" class="btn-check" name="trade_type" id="buy_option" value="buy" autocomplete="off" checked>
+                                <label class="btn btn-outline-success btn-lg" for="buy_option">
+                                    <i class="fas fa-arrow-up me-2"></i>BUY
+                                </label>
+                                <input type="radio" class="btn-check" name="trade_type" id="sell_option" value="sell" autocomplete="off">
+                                <label class="btn btn-outline-danger btn-lg" for="sell_option">
+                                    <i class="fas fa-arrow-down me-2"></i>SELL
+                                </label>
+                            </div>
+                            {% if form.trade_type.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.trade_type.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Select whether this is a BUY or SELL signal
+                            </div>
+                        </div>
+
                         <!-- Stop Loss -->
                         <div class="mb-4">
                             {{ form.stop_loss.label(class="form-label fw-bold") }}

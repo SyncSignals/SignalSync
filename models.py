@@ -4,9 +4,10 @@ class TradeSignal:
     """
     In-memory model for trade signals
     """
-    def __init__(self, pair, stop_loss, take_profit_1, take_profit_2, take_profit_3):
+    def __init__(self, pair, trade_type, stop_loss, take_profit_1, take_profit_2, take_profit_3):
         self.id = self._generate_id()
         self.pair = pair.upper()
+        self.trade_type = trade_type.upper()
         self.stop_loss = stop_loss
         self.take_profit_1 = take_profit_1
         self.take_profit_2 = take_profit_2
@@ -28,6 +29,7 @@ class TradeSignal:
         return {
             'id': self.id,
             'pair': self.pair,
+            'trade_type': self.trade_type,
             'stop_loss': self.stop_loss,
             'take_profit_1': self.take_profit_1,
             'take_profit_2': self.take_profit_2,
@@ -42,9 +44,11 @@ class TradeSignal:
     
     def format_signal(self):
         """Format signal similar to Telegram bot output"""
+        trade_emoji = '🟢' if self.trade_type == 'BUY' else '🔴'
         return {
-            'title': '📊 New Trade Alert!',
+            'title': f'📊 New Trade Alert! {trade_emoji}',
             'pair': f'📈 Pair: {self.pair}',
+            'trade_type': f'{trade_emoji} Type: {self.trade_type}',
             'stop_loss': f'🛑 Stop Loss: {self.stop_loss}',
             'take_profit_1': f'✅ Take Profit 1: {self.take_profit_1}',
             'take_profit_2': f'✅ Take Profit 2: {self.take_profit_2}',

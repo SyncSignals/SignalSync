@@ -208,3 +208,38 @@ input[type="number"] {
     border-left: 4px solid var(--bs-danger);
     color: var(--bs-danger);
 }
+
+/* BUY/SELL button styling */
+.trade-type-buttons .btn-outline-success {
+    border-color: #198754;
+    color: #198754;
+}
+
+.trade-type-buttons .btn-outline-success:checked,
+.trade-type-buttons .btn-outline-success.active,
+.trade-type-buttons .btn-check:checked + .btn-outline-success {
+    background-color: #198754;
+    border-color: #198754;
+    color: white;
+}
+
+.trade-type-buttons .btn-outline-danger {
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+.trade-type-buttons .btn-outline-danger:checked,
+.trade-type-buttons .btn-outline-danger.active,
+.trade-type-buttons .btn-check:checked + .btn-outline-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+
+.trade-type-buttons .btn {
+    transition: all 0.2s ease-in-out;
+}
+
+.trade-type-buttons .btn:hover {
+    transform: translateY(-1px);
+}

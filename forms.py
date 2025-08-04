@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, DecimalField, SubmitField
+from wtforms import StringField, DecimalField, SubmitField, RadioField
 from wtforms.validators import DataRequired, NumberRange, Regexp, Length
 
 class TradeSignalForm(FlaskForm):
@@ -17,6 +17,13 @@ class TradeSignalForm(FlaskForm):
             'placeholder': 'e.g., XAUUSD, EURUSD, GBPJPY',
             'class': 'form-control'
         }
+    )
+    
+    trade_type = RadioField(
+        'Trade Type',
+        choices=[('buy', 'BUY'), ('sell', 'SELL')],
+        validators=[DataRequired(message='Please select BUY or SELL')],
+        default='buy'
     )
     
     stop_loss = DecimalField(

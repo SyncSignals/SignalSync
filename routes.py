@@ -27,6 +27,7 @@ def new_trade():
         # Create new trade signal
         signal = TradeSignal(
             pair=form.pair.data,
+            trade_type=form.trade_type.data,
             stop_loss=float(form.stop_loss.data) if form.stop_loss.data else 0.0,
             take_profit_1=float(form.take_profit_1.data) if form.take_profit_1.data else 0.0,
             take_profit_2=float(form.take_profit_2.data) if form.take_profit_2.data else 0.0,
