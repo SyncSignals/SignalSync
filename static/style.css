@@ -1,0 +1,177 @@
+/* Custom CSS for Trading Signals Application */
+
+/* Trade signal cards styling */
+.trade-details {
+    font-family: 'Courier New', monospace;
+    line-height: 1.6;
+}
+
+.trade-label {
+    display: block;
+    font-weight: 500;
+    padding: 0.25rem 0;
+    border-left: 3px solid var(--bs-primary);
+    padding-left: 0.75rem;
+    margin-bottom: 0.5rem;
+    background: var(--bs-gray-100);
+    border-radius: 0.25rem;
+}
+
+[data-bs-theme=dark] .trade-label {
+    background: var(--bs-gray-800);
+}
+
+/* Card hover effects */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Form styling improvements */
+.form-control:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.input-group-text {
+    background-color: var(--bs-light);
+    border-color: var(--bs-border-color);
+}
+
+[data-bs-theme=dark] .input-group-text {
+    background-color: var(--bs-dark);
+    color: var(--bs-light);
+}
+
+/* Button styling */
+.btn-primary {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .display-5 {
+        font-size: 1.75rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .trade-label {
+        font-size: 0.9rem;
+    }
+}
+
+/* Empty state styling */
+.text-muted.opacity-50 {
+    opacity: 0.5 !important;
+}
+
+/* Animation for copy button feedback */
+.btn-success {
+    transition: all 0.3s ease;
+}
+
+/* Navbar brand styling */
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+/* Footer styling */
+footer {
+    margin-top: auto;
+}
+
+/* Ensure full height layout */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* Custom alert styling */
+.alert {
+    border: none;
+    border-radius: 0.5rem;
+}
+
+/* Loading state for forms */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Trading pair specific styling */
+#pair {
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Price input styling */
+input[type="number"] {
+    font-family: 'Courier New', monospace;
+}
+
+/* Card header with gradient */
+.card-header.bg-primary {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, var(--bs-primary) 100%) !important;
+}
+
+/* Signal timestamp styling */
+.card-footer small {
+    font-size: 0.8rem;
+}
+
+/* Icon spacing improvements */
+.fas.me-1, .fas.me-2, .fas.me-3 {
+    opacity: 0.8;
+}
+
+/* Form validation styling */
+.is-invalid {
+    border-color: var(--bs-danger) !important;
+}
+
+.invalid-feedback {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Success message styling */
+.alert-success {
+    background-color: rgba(var(--bs-success-rgb), 0.1);
+    border-left: 4px solid var(--bs-success);
+    color: var(--bs-success);
+}
+
+/* Error message styling */
+.alert-danger {
+    background-color: rgba(var(--bs-danger-rgb), 0.1);
+    border-left: 4px solid var(--bs-danger);
+    color: var(--bs-danger);
+}

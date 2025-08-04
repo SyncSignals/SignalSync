@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}New Trade Signal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-5">
+                    <i class="fas fa-plus-circle text-primary me-3"></i>New Trade Signal
+                </h1>
+                <p class="lead text-muted">Create a new trading signal with entry, stop loss, and take profit levels</p>
+            </div>
+
+            <!-- Trade Signal Form -->
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-chart-line me-2"></i>Trade Details
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" novalidate>
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- Trading Pair -->
+                        <div class="mb-4">
+                            {{ form.pair.label(class="form-label fw-bold") }}
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </span>
+                                {{ form.pair(class="form-control" + (" is-invalid" if form.pair.errors else "")) }}
+                            </div>
+                            {% if form.pair.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.pair.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Enter the currency pair (e.g., XAUUSD, EURUSD, GBPJPY)
+                            </div>
+                        </div>
+
+                        <!-- Entry Price -->
+                        <div class="mb-4">
+                            {{ form.entry_price.label(class="form-label fw-bold") }}
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-bullseye"></i>
+                                </span>
+                                {{ form.entry_price(class="form-control" + (" is-invalid" if form.entry_price.errors else "")) }}
+                            </div>
+                            {% if form.entry_price.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.entry_price.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                The price level to enter the trade
+                            </div>
+                        </div>
+
+                        <!-- Stop Loss -->
+                        <div class="mb-4">
+                            {{ form.stop_loss.label(class="form-label fw-bold") }}
+                            <div class="input-group">
+                                <span class="input-group-text text-danger">
+                                    <i class="fas fa-stop-circle"></i>
+                                </span>
+                                {{ form.stop_loss(class="form-control" + (" is-invalid" if form.stop_loss.errors else "")) }}
+                            </div>
+                            {% if form.stop_loss.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.stop_loss.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Maximum loss level - trade will close automatically at this price
+                            </div>
+                        </div>
+
+                        <!-- Take Profit -->
+                        <div class="mb-4">
+                            {{ form.take_profit.label(class="form-label fw-bold") }}
+                            <div class="input-group">
+                                <span class="input-group-text text-success">
+                                    <i class="fas fa-check-circle"></i>
+                                </span>
+                                {{ form.take_profit(class="form-control" + (" is-invalid" if form.take_profit.errors else "")) }}
+                            </div>
+                            {% if form.take_profit.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.take_profit.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Target profit level - trade will close automatically at this price
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Back to Home -->
+            <div class="text-center mt-4">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Signals
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Auto-format trading pair input to uppercase
+document.getElementById('pair').addEventListener('input', function(e) {
+    e.target.value = e.target.value.toUpperCase();
+});
+
+// Form validation feedback
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Posting Signal...';
+        submitBtn.disabled = true;
+    });
+});
+</script>
+{% endblock %}
