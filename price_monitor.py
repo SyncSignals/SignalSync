@@ -20,8 +20,17 @@ class PriceMonitor:
         self.bot_token = os.environ.get('TELEGRAM_BOT_TOKEN')
         self.channel_username = os.environ.get('TELEGRAM_CHANNEL_USERNAME')
         
-        if not all([self.api_key, self.bot_token, self.channel_username]):
-            raise ValueError("Missing required environment variables")
+        # Log missing environment variables but don't raise error
+        missing_vars = []
+        if not self.api_key:
+            missing_vars.append('TWELVEDATA_API_KEY')
+        if not self.bot_token:
+            missing_vars.append('TELEGRAM_BOT_TOKEN')
+        if not self.channel_username:
+            missing_vars.append('TELEGRAM_CHANNEL_USERNAME')
+        
+        if missing_vars:
+            logger.warning(f"Missing environment variables: {', '.join(missing_vars)}. Some features will be disabled.")
         
         self.bot = telebot.TeleBot(self.bot_token) if self.bot_token else None
         self.monitoring = False
@@ -40,6 +49,10 @@ class PriceMonitor:
         """
         Fetch live price from TwelveData API
         """
+        if not self.api_key:
+            logger.warning("TwelveData API key not configured, returning None")
+            return None
+            
         try:
             url = f"https://api.twelvedata.com/price"
             params = {
@@ -77,7 +90,7 @@ class PriceMonitor:
                 logger.info(f"Message sent to {self.channel_username}")
                 return sent_message.message_id
             else:
-                logger.error("Bot or channel username not configured")
+                logger.warning("Bot or channel username not configured, message not sent")
                 return None
         except Exception as e:
             logger.error(f"Error sending Telegram message: {e}")

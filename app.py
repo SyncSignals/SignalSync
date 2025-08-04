@@ -17,5 +17,5 @@ trade_signals = []
 # Import routes after app creation to avoid circular imports
 from routes import *
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+# Note: For development, use the flask_app workflow or main.py
+# For production, use the gunicorn workflow (Start application)

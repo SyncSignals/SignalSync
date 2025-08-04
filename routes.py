@@ -66,7 +66,8 @@ def new_trade():
     if form.errors:
         for field, errors in form.errors.items():
             for error in errors:
-                flash(f'{field.replace("_", " ").title()}: {error}', 'danger')
+                field_name = str(field).replace("_", " ").title()
+                flash(f'{field_name}: {error}', 'danger')
     
     return render_template('new_trade.html', form=form)
 
@@ -138,7 +139,7 @@ def api_message_templates():
     if request.method == 'GET':
         return jsonify(price_monitor.message_templates)
     
-    if request.method == 'POST':
+    elif request.method == 'POST':
         data = request.get_json()
         if not data:
             return jsonify({'error': 'No data provided'}), 400
@@ -147,6 +148,9 @@ def api_message_templates():
             price_monitor.update_message_template(template_name, template_text)
         
         return jsonify({'message': 'Templates updated successfully'})
+    
+    # Fallback return for any other method (should not happen due to route definition)
+    return jsonify({'error': 'Method not allowed'}), 405
 
 @app.errorhandler(404)
 def page_not_found(e):
