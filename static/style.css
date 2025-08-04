@@ -1,5 +1,41 @@
 /* Custom CSS for Trading Signals Application */
 
+/* Custom color overrides */
+:root {
+    --custom-sandy-beige: #D2B48C;
+    --custom-charcoal: #36454F;
+    --custom-sandy-beige-dark: #C19A6B;
+    --custom-sandy-beige-light: #DDB892;
+}
+
+/* Override Bootstrap primary color */
+.btn-primary,
+.bg-primary,
+.text-primary,
+.border-primary {
+    background-color: var(--custom-sandy-beige) !important;
+    border-color: var(--custom-sandy-beige) !important;
+    color: var(--custom-charcoal) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--custom-sandy-beige-dark) !important;
+    border-color: var(--custom-sandy-beige-dark) !important;
+    color: var(--custom-charcoal) !important;
+}
+
+.card-header.bg-primary {
+    background: var(--custom-sandy-beige) !important;
+    color: var(--custom-charcoal) !important;
+}
+
+.navbar-brand .fas,
+.display-4 .fas,
+.display-5 .fas {
+    color: var(--custom-sandy-beige) !important;
+}
+
 /* Trade signal cards styling */
 .trade-details {
     font-family: 'Courier New', monospace;
@@ -10,7 +46,7 @@
     display: block;
     font-weight: 500;
     padding: 0.25rem 0;
-    border-left: 3px solid var(--bs-primary);
+    border-left: 3px solid var(--custom-sandy-beige);
     padding-left: 0.75rem;
     margin-bottom: 0.5rem;
     background: var(--bs-gray-100);
@@ -33,8 +69,8 @@
 
 /* Form styling improvements */
 .form-control:focus {
-    border-color: var(--bs-primary);
-    box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+    border-color: var(--custom-sandy-beige);
+    box-shadow: 0 0 0 0.2rem rgba(210, 180, 140, 0.25);
 }
 
 .input-group-text {
@@ -47,16 +83,16 @@
     color: var(--bs-light);
 }
 
-/* Button styling */
-.btn-primary {
-    background-color: var(--bs-primary);
-    border-color: var(--bs-primary);
+/* Additional button styling */
+.btn-outline-primary {
+    color: var(--custom-sandy-beige) !important;
+    border-color: var(--custom-sandy-beige) !important;
 }
 
-.btn-primary:hover {
-    background-color: var(--bs-primary);
-    border-color: var(--bs-primary);
-    opacity: 0.9;
+.btn-outline-primary:hover {
+    background-color: var(--custom-sandy-beige) !important;
+    border-color: var(--custom-sandy-beige) !important;
+    color: var(--custom-charcoal) !important;
 }
 
 /* Responsive adjustments */
@@ -137,10 +173,7 @@ input[type="number"] {
     font-family: 'Courier New', monospace;
 }
 
-/* Card header with gradient */
-.card-header.bg-primary {
-    background: linear-gradient(135deg, var(--bs-primary) 0%, var(--bs-primary) 100%) !important;
-}
+/* Card header with gradient - already handled above with custom colors */
 
 /* Signal timestamp styling */
 .card-footer small {
@@ -164,9 +197,9 @@ input[type="number"] {
 
 /* Success message styling */
 .alert-success {
-    background-color: rgba(var(--bs-success-rgb), 0.1);
-    border-left: 4px solid var(--bs-success);
-    color: var(--bs-success);
+    background-color: rgba(210, 180, 140, 0.1);
+    border-left: 4px solid var(--custom-sandy-beige);
+    color: var(--custom-charcoal);
 }
 
 /* Error message styling */
