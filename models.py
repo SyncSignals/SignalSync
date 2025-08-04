@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Optional
 
 class TradeSignal:
     """
@@ -18,6 +19,7 @@ class TradeSignal:
         self.tp2_hit = False
         self.tp3_hit = False
         self.sl_hit = False
+        self.telegram_message_id: Optional[int] = None  # Store original post ID for threading
     
     def _generate_id(self):
         """Generate a simple incremental ID"""
@@ -39,7 +41,8 @@ class TradeSignal:
             'tp1_hit': self.tp1_hit,
             'tp2_hit': self.tp2_hit,
             'tp3_hit': self.tp3_hit,
-            'sl_hit': self.sl_hit
+            'sl_hit': self.sl_hit,
+            'telegram_message_id': self.telegram_message_id
         }
     
     def format_signal(self):

@@ -62,22 +62,26 @@ class PriceMonitor:
             logger.error(f"Error fetching price for {symbol}: {e}")
             return None
     
-    def send_telegram_message(self, message: str):
+    def send_telegram_message(self, message: str, reply_to_message_id: Optional[int] = None):
         """
-        Send message to Telegram channel
+        Send message to Telegram channel, optionally as a reply
         """
         try:
             if self.bot and self.channel_username:
-                self.bot.send_message(
+                sent_message = self.bot.send_message(
                     chat_id=self.channel_username,
                     text=message,
-                    parse_mode='Markdown'
+                    parse_mode='Markdown',
+                    reply_to_message_id=reply_to_message_id
                 )
                 logger.info(f"Message sent to {self.channel_username}")
+                return sent_message.message_id
             else:
                 logger.error("Bot or channel username not configured")
+                return None
         except Exception as e:
             logger.error(f"Error sending Telegram message: {e}")
+            return None
     
     def add_signal_to_monitor(self, signal):
         """
@@ -124,8 +128,9 @@ class PriceMonitor:
                 tp1=signal.take_profit_1,
                 current_price=current_price
             )
-            self.send_telegram_message(message)
+            self.send_telegram_message(message, reply_to_message_id=signal.telegram_message_id)
             signal_data['tp1_hit'] = True
+            signal.tp1_hit = True
             logger.info(f"TP1 hit for {signal.pair} at {current_price}")
         
         if not signal_data['tp2_hit'] and current_price >= signal.take_profit_2:
@@ -134,8 +139,9 @@ class PriceMonitor:
                 tp2=signal.take_profit_2,
                 current_price=current_price
             )
-            self.send_telegram_message(message)
+            self.send_telegram_message(message, reply_to_message_id=signal.telegram_message_id)
             signal_data['tp2_hit'] = True
+            signal.tp2_hit = True
             logger.info(f"TP2 hit for {signal.pair} at {current_price}")
         
         if not signal_data['tp3_hit'] and current_price >= signal.take_profit_3:
@@ -144,8 +150,9 @@ class PriceMonitor:
                 tp3=signal.take_profit_3,
                 current_price=current_price
             )
-            self.send_telegram_message(message)
+            self.send_telegram_message(message, reply_to_message_id=signal.telegram_message_id)
             signal_data['tp3_hit'] = True
+            signal.tp3_hit = True
             logger.info(f"TP3 hit for {signal.pair} at {current_price}")
         
         # Check Stop Loss
@@ -155,8 +162,9 @@ class PriceMonitor:
                 sl=signal.stop_loss,
                 current_price=current_price
             )
-            self.send_telegram_message(message)
+            self.send_telegram_message(message, reply_to_message_id=signal.telegram_message_id)
             signal_data['sl_hit'] = True
+            signal.sl_hit = True
             signal_data['active'] = False  # Deactivate signal after SL hit
             logger.info(f"SL hit for {signal.pair} at {current_price}")
         

@@ -1,8 +1,11 @@
+import logging
 from flask import render_template, request, redirect, url_for, flash, jsonify
 from app import app, trade_signals
 from forms import TradeSignalForm
 from models import TradeSignal
 from price_monitor import price_monitor
+
+logger = logging.getLogger(__name__)
 
 @app.route('/')
 def index():
@@ -36,6 +39,18 @@ def new_trade():
         
         # Add to in-memory storage
         trade_signals.append(signal)
+        
+        # Send initial Telegram notification and capture message ID
+        try:
+            signal_data = signal.format_signal()
+            initial_message = f"{signal_data['title']}\n\n{signal_data['pair']}\n{signal_data['trade_type']}\n{signal_data['stop_loss']}\n{signal_data['take_profit_1']}\n{signal_data['take_profit_2']}\n{signal_data['take_profit_3']}"
+            
+            message_id = price_monitor.send_telegram_message(initial_message)
+            if message_id:
+                signal.telegram_message_id = message_id
+                logger.info(f"Initial Telegram message sent for {signal.pair}, message ID: {message_id}")
+        except Exception as e:
+            logger.error(f"Failed to send initial Telegram message: {e}")
         
         # Start monitoring this signal
         try:

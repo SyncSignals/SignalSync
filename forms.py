@@ -87,9 +87,9 @@ class TradeSignalForm(FlaskForm):
         render_kw={'class': 'btn btn-primary btn-lg w-100'}
     )
     
-    def validate(self, **kwargs):
+    def validate(self, extra_validators=None):
         """Custom validation to ensure trading logic makes sense"""
-        rv = FlaskForm.validate(self)
+        rv = FlaskForm.validate(self, extra_validators)
         if not rv:
             return False
         
