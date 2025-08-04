@@ -12,6 +12,11 @@ class TradeSignal:
         self.take_profit_2 = take_profit_2
         self.take_profit_3 = take_profit_3
         self.created_at = datetime.now()
+        self.monitoring_active = False
+        self.tp1_hit = False
+        self.tp2_hit = False
+        self.tp3_hit = False
+        self.sl_hit = False
     
     def _generate_id(self):
         """Generate a simple incremental ID"""
@@ -27,7 +32,12 @@ class TradeSignal:
             'take_profit_1': self.take_profit_1,
             'take_profit_2': self.take_profit_2,
             'take_profit_3': self.take_profit_3,
-            'created_at': self.created_at
+            'created_at': self.created_at,
+            'monitoring_active': self.monitoring_active,
+            'tp1_hit': self.tp1_hit,
+            'tp2_hit': self.tp2_hit,
+            'tp3_hit': self.tp3_hit,
+            'sl_hit': self.sl_hit
         }
     
     def format_signal(self):

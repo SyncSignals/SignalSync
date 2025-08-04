@@ -68,11 +68,26 @@
                                 <small class="text-muted">
                                     <i class="fas fa-clock me-1"></i>{{ signal.timestamp }}
                                 </small>
-                                <div class="btn-group btn-group-sm">
-                                    <button class="btn btn-outline-secondary" onclick="copyToClipboard(this)" 
-                                            data-signal="{{ signal.title }}&#10;&#10;{{ signal.pair }}&#10;{{ signal.stop_loss }}&#10;{{ signal.take_profit_1 }}&#10;{{ signal.take_profit_2 }}&#10;{{ signal.take_profit_3 }}">
-                                        <i class="fas fa-copy"></i>
-                                    </button>
+                                <div class="d-flex align-items-center">
+                                    {% if loop.index0 < signals|length %}
+                                        {% set signal_obj = None %}
+                                        {% for s in signals %}
+                                            {% if s.timestamp == signal.timestamp %}
+                                                {% set signal_obj = s %}
+                                            {% endif %}
+                                        {% endfor %}
+                                        {% if signal_obj and signal_obj.monitoring_active %}
+                                            <span class="badge bg-success me-2" title="Live monitoring active">
+                                                <i class="fas fa-eye"></i> LIVE
+                                            </span>
+                                        {% endif %}
+                                    {% endif %}
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-secondary" onclick="copyToClipboard(this)" 
+                                                data-signal="{{ signal.title }}&#10;&#10;{{ signal.pair }}&#10;{{ signal.stop_loss }}&#10;{{ signal.take_profit_1 }}&#10;{{ signal.take_profit_2 }}&#10;{{ signal.take_profit_3 }}">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>

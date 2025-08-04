@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+
+{% block title %}Price Monitoring Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="display-4">
+                        <i class="fas fa-chart-area text-primary me-3"></i>Price Monitoring
+                    </h1>
+                    <p class="lead text-muted">Live price monitoring and Telegram notifications</p>
+                </div>
+                <div>
+                    <span class="badge {{ 'bg-success' if status.monitoring else 'bg-secondary' }} fs-6">
+                        <i class="fas {{ 'fa-play' if status.monitoring else 'fa-pause' }} me-2"></i>
+                        {{ 'ACTIVE' if status.monitoring else 'PAUSED' }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monitoring Stats -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-signal fa-2x text-primary mb-3"></i>
+                    <h3 class="mb-1">{{ status.total_signals }}</h3>
+                    <p class="text-muted mb-0">Total Signals</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-eye fa-2x text-success mb-3"></i>
+                    <h3 class="mb-1">{{ status.active_signals }}</h3>
+                    <p class="text-muted mb-0">Active Monitoring</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-telegram-plane fa-2x text-info mb-3"></i>
+                    <h3 class="mb-1" id="notification-count">0</h3>
+                    <p class="text-muted mb-0">Notifications Sent</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Signals -->
+    {% if status.signals %}
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="fas fa-list me-2"></i>Monitored Signals
+            </h2>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for signal_id, signal_data in status.signals.items() %}
+        <div class="col-lg-6 col-xl-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        {{ signal_data.signal.pair }}
+                    </h5>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input monitoring-toggle" 
+                               type="checkbox" 
+                               id="monitor_{{ signal_id }}"
+                               data-signal-id="{{ signal_id }}"
+                               {{ 'checked' if signal_data.active else '' }}>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="monitoring-details">
+                        <div class="mb-2">
+                            <span class="badge bg-danger">SL: {{ signal_data.signal.stop_loss }}</span>
+                            {% if signal_data.sl_hit %}
+                                <i class="fas fa-check-circle text-danger ms-2" title="Hit"></i>
+                            {% endif %}
+                        </div>
+                        <div class="mb-2">
+                            <span class="badge bg-success">TP1: {{ signal_data.signal.take_profit_1 }}</span>
+                            {% if signal_data.tp1_hit %}
+                                <i class="fas fa-check-circle text-success ms-2" title="Hit"></i>
+                            {% endif %}
+                        </div>
+                        <div class="mb-2">
+                            <span class="badge bg-success">TP2: {{ signal_data.signal.take_profit_2 }}</span>
+                            {% if signal_data.tp2_hit %}
+                                <i class="fas fa-check-circle text-success ms-2" title="Hit"></i>
+                            {% endif %}
+                        </div>
+                        <div class="mb-2">
+                            <span class="badge bg-success">TP3: {{ signal_data.signal.take_profit_3 }}</span>
+                            {% if signal_data.tp3_hit %}
+                                <i class="fas fa-check-circle text-success ms-2" title="Hit"></i>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>{{ signal_data.signal.created_at.strftime('%Y-%m-%d %H:%M') }}
+                    </small>
+                    <div class="mt-2">
+                        <span class="badge {{ 'bg-success' if signal_data.active else 'bg-secondary' }}">
+                            {{ 'Monitoring' if signal_data.active else 'Inactive' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="text-center py-5">
+                <div class="mb-4">
+                    <i class="fas fa-chart-area fa-5x text-muted opacity-50"></i>
+                </div>
+                <h3 class="text-muted">No Signals Being Monitored</h3>
+                <p class="text-muted mb-4">Create trading signals to start price monitoring and notifications.</p>
+                <a href="{{ url_for('new_trade') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus me-2"></i>Create First Signal
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Message Templates Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="fas fa-envelope me-2"></i>Message Templates
+            </h2>
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-4">Customize the messages sent to your Telegram channel when targets are hit.</p>
+                    
+                    <div class="accordion" id="templateAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tp1Header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tp1Template">
+                                    <i class="fas fa-bullseye text-success me-2"></i>Take Profit 1 Message
+                                </button>
+                            </h2>
+                            <div id="tp1Template" class="accordion-collapse collapse" data-bs-parent="#templateAccordion">
+                                <div class="accordion-body">
+                                    <textarea class="form-control message-template" data-template="tp1_hit" rows="4" placeholder="Enter TP1 hit message template..."></textarea>
+                                    <small class="form-text text-muted">Available variables: {pair}, {tp1}, {current_price}</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tp2Header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tp2Template">
+                                    <i class="fas fa-bullseye text-success me-2"></i>Take Profit 2 Message
+                                </button>
+                            </h2>
+                            <div id="tp2Template" class="accordion-collapse collapse" data-bs-parent="#templateAccordion">
+                                <div class="accordion-body">
+                                    <textarea class="form-control message-template" data-template="tp2_hit" rows="4" placeholder="Enter TP2 hit message template..."></textarea>
+                                    <small class="form-text text-muted">Available variables: {pair}, {tp2}, {current_price}</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tp3Header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tp3Template">
+                                    <i class="fas fa-bullseye text-success me-2"></i>Take Profit 3 Message
+                                </button>
+                            </h2>
+                            <div id="tp3Template" class="accordion-collapse collapse" data-bs-parent="#templateAccordion">
+                                <div class="accordion-body">
+                                    <textarea class="form-control message-template" data-template="tp3_hit" rows="4" placeholder="Enter TP3 hit message template..."></textarea>
+                                    <small class="form-text text-muted">Available variables: {pair}, {tp3}, {current_price}</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="slHeader">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#slTemplate">
+                                    <i class="fas fa-stop-circle text-danger me-2"></i>Stop Loss Message
+                                </button>
+                            </h2>
+                            <div id="slTemplate" class="accordion-collapse collapse" data-bs-parent="#templateAccordion">
+                                <div class="accordion-body">
+                                    <textarea class="form-control message-template" data-template="sl_hit" rows="4" placeholder="Enter SL hit message template..."></textarea>
+                                    <small class="form-text text-muted">Available variables: {pair}, {sl}, {current_price}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary" id="saveTemplates">
+                            <i class="fas fa-save me-2"></i>Save Templates
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Auto-refresh monitoring status
+function refreshMonitoringStatus() {
+    fetch('/api/monitoring/status')
+        .then(response => response.json())
+        .then(data => {
+            // Update monitoring badge
+            const badge = document.querySelector('.badge');
+            if (data.monitoring) {
+                badge.className = 'badge bg-success fs-6';
+                badge.innerHTML = '<i class="fas fa-play me-2"></i>ACTIVE';
+            } else {
+                badge.className = 'badge bg-secondary fs-6';
+                badge.innerHTML = '<i class="fas fa-pause me-2"></i>PAUSED';
+            }
+            
+            // Update stats
+            document.querySelector('h3').textContent = data.total_signals;
+            document.querySelectorAll('h3')[1].textContent = data.active_signals;
+        })
+        .catch(error => console.error('Error fetching status:', error));
+}
+
+// Toggle monitoring for individual signals
+document.addEventListener('DOMContentLoaded', function() {
+    // Load message templates
+    fetch('/api/monitoring/messages')
+        .then(response => response.json())
+        .then(templates => {
+            for (const [templateName, templateText] of Object.entries(templates)) {
+                const textarea = document.querySelector(`[data-template="${templateName}"]`);
+                if (textarea) {
+                    textarea.value = templateText;
+                }
+            }
+        });
+
+    // Handle monitoring toggles
+    document.querySelectorAll('.monitoring-toggle').forEach(toggle => {
+        toggle.addEventListener('change', function() {
+            const signalId = this.dataset.signalId;
+            fetch(`/api/monitoring/toggle/${signalId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                    this.checked = !this.checked; // Revert toggle
+                } else {
+                    // Show success message
+                    const alert = document.createElement('div');
+                    alert.className = 'alert alert-success alert-dismissible fade show';
+                    alert.innerHTML = `
+                        ${data.message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    `;
+                    document.querySelector('.container').insertBefore(alert, document.querySelector('.container').firstChild);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to toggle monitoring');
+                this.checked = !this.checked; // Revert toggle
+            });
+        });
+    });
+
+    // Save message templates
+    document.getElementById('saveTemplates').addEventListener('click', function() {
+        const templates = {};
+        document.querySelectorAll('.message-template').forEach(textarea => {
+            templates[textarea.dataset.template] = textarea.value;
+        });
+
+        fetch('/api/monitoring/messages', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(templates)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                alert('Error: ' + data.error);
+            } else {
+                // Show success message
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-success alert-dismissible fade show';
+                alert.innerHTML = `
+                    Message templates saved successfully!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.querySelector('.container').insertBefore(alert, document.querySelector('.container').firstChild);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Failed to save templates');
+        });
+    });
+});
+
+// Refresh status every 30 seconds
+setInterval(refreshMonitoringStatus, 30000);
+</script>
+{% endblock %}

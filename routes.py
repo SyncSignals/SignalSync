@@ -1,7 +1,8 @@
-from flask import render_template, request, redirect, url_for, flash
+from flask import render_template, request, redirect, url_for, flash, jsonify
 from app import app, trade_signals
 from forms import TradeSignalForm
 from models import TradeSignal
+from price_monitor import price_monitor
 
 @app.route('/')
 def index():
@@ -35,7 +36,14 @@ def new_trade():
         # Add to in-memory storage
         trade_signals.append(signal)
         
-        flash(f'Trade signal for {signal.pair} posted successfully!', 'success')
+        # Start monitoring this signal
+        try:
+            price_monitor.add_signal_to_monitor(signal)
+            signal.monitoring_active = True
+            flash(f'Trade signal for {signal.pair} posted and monitoring started!', 'success')
+        except Exception as e:
+            flash(f'Trade signal posted but monitoring failed: {str(e)}', 'warning')
+        
         return redirect(url_for('index'))
     
     # If form has errors, flash them
@@ -62,6 +70,67 @@ def view_signal(signal_id):
         return redirect(url_for('index'))
     
     return render_template('view_signal.html', signal=signal.format_signal())
+
+@app.route('/monitoring')
+def monitoring_dashboard():
+    """
+    Monitoring dashboard page
+    """
+    status = price_monitor.get_monitoring_status()
+    return render_template('monitoring.html', status=status)
+
+@app.route('/api/monitoring/status')
+def api_monitoring_status():
+    """
+    API endpoint for monitoring status
+    """
+    return jsonify(price_monitor.get_monitoring_status())
+
+@app.route('/api/monitoring/toggle/<int:signal_id>', methods=['POST'])
+def api_toggle_monitoring(signal_id):
+    """
+    Toggle monitoring for a specific signal
+    """
+    signal = None
+    for s in trade_signals:
+        if s.id == signal_id:
+            signal = s
+            break
+    
+    if not signal:
+        return jsonify({'error': 'Signal not found'}), 404
+    
+    if signal.monitoring_active:
+        price_monitor.remove_signal_from_monitor(signal_id)
+        signal.monitoring_active = False
+        message = f'Monitoring stopped for {signal.pair}'
+    else:
+        try:
+            price_monitor.add_signal_to_monitor(signal)
+            signal.monitoring_active = True
+            message = f'Monitoring started for {signal.pair}'
+        except Exception as e:
+            return jsonify({'error': str(e)}), 500
+    
+    return jsonify({'message': message, 'monitoring_active': signal.monitoring_active})
+
+@app.route('/api/monitoring/messages', methods=['GET', 'POST'])
+def api_message_templates():
+    """
+    Get or update message templates
+    """
+    if request.method == 'GET':
+        return jsonify(price_monitor.message_templates)
+    
+    if request.method == 'POST':
+        data = request.get_json()
+        if not data:
+            return jsonify({'error': 'No data provided'}), 400
+        
+        for template_name, template_text in data.items():
+            price_monitor.update_message_template(template_name, template_text)
+        
+        return jsonify({'message': 'Templates updated successfully'})
 
 @app.errorhandler(404)
 def page_not_found(e):

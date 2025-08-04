@@ -2,7 +2,7 @@
 
 ## Overview
 
-A Flask-based web application for creating and displaying trading signals. The system allows users to create trade signals with entry prices, stop loss, and take profit levels, displaying them in a dashboard format similar to professional trading platforms. This is an MVP implementation using in-memory storage for simplicity.
+A Flask-based web application for creating and displaying trading signals with live price monitoring and automated Telegram notifications. The system allows users to create trade signals with stop loss and multiple take profit levels, automatically monitors live prices using TwelveData API, and sends customizable notifications to Telegram channels when targets are hit. This is an MVP implementation using in-memory storage for simplicity.
 
 ## User Preferences
 
@@ -26,8 +26,15 @@ Preferred communication style: Simple, everyday language.
 
 ### Data Storage
 - **Storage Type**: In-memory Python list (MVP approach)
-- **Data Model**: TradeSignal class with properties for trading pairs, prices, and timestamps
+- **Data Model**: TradeSignal class with properties for trading pairs, stop loss, three take profit levels, and monitoring status
 - **Data Persistence**: Session-based (data lost on server restart)
+- **Live Monitoring**: Background thread system for continuous price monitoring
+
+### Live Price Monitoring
+- **API Integration**: TwelveData API for real-time forex/commodity price data
+- **Background Processing**: Multi-threaded monitoring system running independently
+- **Target Detection**: Automatic detection when Stop Loss or Take Profit levels are hit
+- **Notification System**: Telegram integration for instant alerts via pyTelegramBotAPI
 
 ### Form Handling
 - **Validation**: Flask-WTF with WTForms for server-side validation
@@ -46,6 +53,9 @@ Preferred communication style: Simple, everyday language.
 - **Flask-WTF**: Form handling and CSRF protection
 - **WTForms**: Form validation and rendering
 - **Werkzeug**: WSGI utilities and proxy support
+- **pyTelegramBotAPI**: Telegram bot integration for notifications
+- **requests**: HTTP client for TwelveData API integration
+- **threading**: Background monitoring processes
 
 ### Frontend Libraries
 - **Bootstrap 5**: UI framework with Replit dark theme customization
